@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obedullah | UI/UX & Graphic Designer</title>
+    <style>
+        :root {
+            --bg-primary: #f6f5f2;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --text-muted: #6b6b8a;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-light: rgba(99, 102, 241, 0.1);
+            --border: #e5e5e5;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-lg: rgba(0, 0, 0, 0.12);
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #1e1e32;
+            --text-primary: #f6f5f2;
+            --text-secondary: #c4c4d4;
+            --text-muted: #9090a8;
+            --border: #2a2a40;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-lg: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: var(--transition);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent-light);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            width: 400px;
+            height: 450px;
+        }
+
+        .hero-blob {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+            opacity: 0.2;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image svg {
+            width: 320px;
+            height: 380px;
+            filter: drop-shadow(0 20px 40px var(--shadow-lg));
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+        }
+
+        /* About Section */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image svg {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 24px;
+            background: var(--bg-card);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+        }
+
+        .about-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .tool-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .tool-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tool-tag svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--accent);
+        }
+
+        .skill-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .skill-percent {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--accent-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--gradient-1);
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--accent);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon svg {
+            fill: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.9) 0%, rgba(139, 92, 246, 0.9) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay .btn {
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay .btn {
+            transform: translateY(0);
+        }
+
+        .project-content {
+            padding: 1.75rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 0.75rem;
+        }
+
+        .project-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            opacity: 0.1;
+        }
+
+        .quote-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--accent);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .author-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-1);
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-content h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .contact-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .availability::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .availability span {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .contact-email {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .contact-email a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-email a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .social-link:hover svg {
+            fill: white;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 140px;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-description {
+                margin: 0 auto 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image-wrapper {
+                width: 320px;
+                height: 360px;
+            }
+
+            .hero-image svg {
+                width: 260px;
+                height: 320px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-image {
+                display: flex;
+                justify-content: center;
+            }
+
+            .tools {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg-secondary);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-150%);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .skills-grid,
+            .services-grid,
+            .projects-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .contact-email {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">Obed<span>ullah</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg id="sunIcon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg id="moonIcon" viewBox="0 0 24 24" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <div class="hero-badge">Available for Freelance</div>
+            <h1 class="hero-title">UI/UX & <span>Graphic Designer</span></h1>
+            <p class="hero-name">Obedullah</p>
+            <p class="hero-description">Professional creative designer specializing in modern UI/UX design, digital branding, and visual communication. Transforming ideas into compelling visual experiences that captivate and convert.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    View Projects
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+        <div class="hero-visual fade-in">
+            <div class="hero-image-wrapper">
+                <div class="hero-blob"></div>
+                <div class="hero-image">
+                    <svg viewBox="0 0 320 380" fill="none">
+                        <!-- Designer Illustration -->
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f093fb"/>
+                                <stop offset="100%" style="stop-color:#f5576c"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Background Elements -->
+                        <circle cx="160" cy="190" r="140" fill="url(#grad1)" opacity="0.1"/>
+                        <circle cx="240" cy="100" r="40" fill="url(#grad2)" opacity="0.2"/>
+                        <circle cx="80" cy="280" r="30" fill="url(#grad1)" opacity="0.2"/>
+                        <!-- Person -->
+                        <ellipse cx="160" cy="340" rx="60" ry="20" fill="#1a1a2e" opacity="0.1"/>
+                        <!-- Body -->
+                        <path d="M120 280 Q120 320 160 320 Q200 320 200 280 L200 220 Q200 180 160 180 Q120 180 120 220 Z" fill="url(#grad1)"/>
+                        <!-- Neck -->
+                        <rect x="150" y="160" width="20" height="30" fill="#f5d0c5"/>
+                        <!-- Head -->
+                        <ellipse cx="160" cy="130" rx="45" ry="50" fill="#f5d0c5"/>
+                        <!-- Hair -->
+                        <path d="M115 120 Q115 80 160 80 Q205 80 205 120 Q200 100 160 100 Q120 100 115 120" fill="#2d2d44"/>
+                        <!-- Eyes -->
+                        <ellipse cx="145" cy="125" rx="6" ry="4" fill="#2d2d44"/>
+                        <ellipse cx="175" cy="125" rx="6" ry="4" fill="#2d2d44"/>
+                        <!-- Smile -->
+                        <path d="M150 145 Q160 155 170 145" stroke="#2d2d44" stroke-width="2" fill="none"/>
+                        <!-- Laptop -->
+                        <rect x="100" y="220" width="120" height="80" rx="5" fill="#2d2d44"/>
+                        <rect x="105" y="225" width="110" height="65" rx="3" fill="url(#grad1)" opacity="0.3"/>
+                        <rect x="80" y="300" width="160" height="8" rx="2" fill="#3d3d5c"/>
+                        <!-- Screen Content -->
+                        <rect x="115" y="235" width="30" height="20" rx="2" fill="url(#grad2)" opacity="0.6"/>
+                        <rect x="150" y="235" width="55" height="8" rx="2" fill="#ffffff" opacity="0.4"/>
+                        <rect x="150" y="248" width="40" height="6" rx="2" fill="#ffffff" opacity="0.3"/>
+                        <rect x="115" y="262" width="90" height="4" rx="2" fill="#ffffff" opacity="0.2"/>
+                        <rect x="115" y="270" width="70" height="4" rx="2" fill="#ffffff" opacity="0.2"/>
+                        <!-- Floating Elements -->
+                        <rect x="220" y="160" width="50" height="40" rx="5" fill="white" stroke="url(#grad1)" stroke-width="2"/>
+                        <circle cx="235" cy="180" r="12" fill="url(#grad2)" opacity="0.5"/>
+                        <rect x="250" y="175" width="12" height="6" rx="2" fill="url(#grad1)" opacity="0.5"/>
+                        <rect x="50" y="150" width="40" height="50" rx="5" fill="white" stroke="url(#grad2)" stroke-width="2"/>
+                        <path d="M60 175 L75 165 L90 185 L70 190 Z" fill="url(#grad1)" opacity="0.5"/>
+                        <!-- Design Tools Icons -->
+                        <g transform="translate(30, 200)">
+                            <rect width="35" height="35" rx="8" fill="white" stroke="url(#grad1)" stroke-width="2"/>
+                            <circle cx="17.5" cy="17.5" r="8" fill="url(#grad1)" opacity="0.5"/>
+                        </g>
+                        <g transform="translate(255, 220)">
+                            <rect width="35" height="35" rx="8" fill="white" stroke="url(#grad2)" stroke-width="2"/>
+                            <path d="M10 25 L17.5 10 L25 25 Z" fill="url(#grad2)" opacity="0.5"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="about">
+            <div class="about-image fade-in">
+                <svg viewBox="0 0 500 400" fill="none">
+                    <defs>
+                        <linearGradient id="aboutGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Workspace Illustration -->
+                    <rect x="50" y="100" width="400" height="250" rx="20" fill="#f6f5f2" class="theme-rect"/>
+                    <rect x="80" y="130" width="340" height="180" rx="10" fill="#1a1a2e"/>
+                    <!-- Design Software UI -->
+                    <rect x="90" y="145" width="60" height="150" rx="5" fill="#2d2d44"/>
+                    <circle cx="105" cy="165" r="8" fill="url(#aboutGrad1)"/>
+                    <rect x="100" y="185" width="30" height="4" rx="2" fill="#4d4d6a"/>
+                    <rect x="100" y="200" width="30" height="4" rx="2" fill="#4d4d6a"/>
+                    <rect x="100" y="215" width="30" height="4" rx="2" fill="#4d4d6a"/>
+                    <circle cx="105" cy="245" r="8" fill="#f093fb"/>
+                    <circle cx="105" cy="270" r="8" fill="#22c55e"/>
+                    <!-- Canvas Area -->
+                    <rect x="160" y="145" width="250" height="150" rx="5" fill="#f6f5f2"/>
+                    <!-- Design Elements on Canvas -->
+                    <rect x="180" y="165" width="80" height="60" rx="8" fill="url(#aboutGrad1)"/>
+                    <rect x="280" y="165" width="110" height="20" rx="4" fill="#1a1a2e" opacity="0.2"/>
+                    <rect x="280" y="195" width="90" height="12" rx="3" fill="#1a1a2e" opacity="0.1"/>
+                    <rect x="180" y="245" width="210" height="35" rx="6" fill="#f093fb" opacity="0.3"/>
+                    <circle cx="420" cy="180" r="25" fill="url(#aboutGrad1)" opacity="0.3"/>
+                    <!-- Color Palette -->
+                    <rect x="70" y="320" width="30" height="30" rx="8" fill="#6366f1"/>
+                    <rect x="110" y="320" width="30" height="30" rx="8" fill="#f093fb"/>
+                    <rect x="150" y="320" width="30" height="30" rx="8" fill="#22c55e"/>
+                    <rect x="190" y="320" width="30" height="30" rx="8" fill="#f59e0b"/>
+                    <!-- Decorative -->
+                    <circle cx="430" cy="80" r="30" fill="url(#aboutGrad1)" opacity="0.2"/>
+                    <circle cx="70" cy="60" r="20" fill="#f093fb" opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="about-content fade-in">
+                <div class="section-subtitle">About Me</div>
+                <h3>Passionate Designer Creating Digital Experiences</h3>
+                <p>I'm Obedullah, a dedicated UI/UX and Graphic Designer with a passion for transforming complex ideas into intuitive, visually stunning digital experiences. My approach combines aesthetic excellence with user-centered design principles to create interfaces that not only look beautiful but also drive meaningful engagement and conversions.</p>
+                <p>With expertise spanning from wireframing and prototyping to final visual designs, I help businesses establish strong digital identities. I believe every pixel matters, and I'm committed to delivering designs that tell your brand's story while ensuring seamless user experiences across all platforms.</p>
+                <div class="tools">
+                    <span class="tool-tag">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        Figma
+                    </span>
+                    <span class="tool-tag">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        Adobe Illustrator
+                    </span>
+                    <span class="tool-tag">
+                        <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zM4 19V5h14v14H4z"/></svg>
+                        Adobe Photoshop
+                    </span>
+                    <span class="tool-tag">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/><path d="M7 12h2v5H7zM11 7h2v10h-2zM15 10h2v7h-2z"/></svg>
+                        Adobe InDesign
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="section-header fade-in">
+            <div class="section-subtitle">My Expertise</div>
+            <h2 class="section-title">Professional Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+                <h3>UI/UX Design</h3>
+                <p>Creating intuitive user interfaces with seamless experiences that delight users and drive engagement.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="95"></div></div>
+                <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zM4 19V5h14v14H4z"/></svg>
+                </div>
+                <h3>Graphic Design</h3>
+                <p>Crafting visually compelling graphics that communicate brand messages effectively.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="92"></div></div>
+                <span class="skill-percent">92%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 8h18v2H3v-2zm0 8h18v2H3v-2z"/><path d="M7 7h10v2H7V7zm0 8h10v2H7v-2z"/></svg>
+                </div>
+                <h3>Wireframing</h3>
+                <p>Building structured wireframes that lay the foundation for exceptional digital products.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                </div>
+                <h3>Prototyping</h3>
+                <p>Developing interactive prototypes that bring design concepts to life for testing and validation.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="88"></div></div>
+                <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Brand Identity</h3>
+                <p>Developing cohesive brand identities that resonate with target audiences and stand out.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="93"></div></div>
+                <span class="skill-percent">93%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                </div>
+                <h3>Mobile App UI</h3>
+                <p>Designing mobile-first interfaces that provide optimal experiences on iOS and Android platforms.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="91"></div></div>
+                <span class="skill-percent">91%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                </div>
+                <h3>Web UI Design</h3>
+                <p>Creating responsive web interfaces that combine aesthetics with functionality.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="94"></div></div>
+                <span class="skill-percent">94%</span>
+            </div>
+            <div class="skill-card fade-in">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+                </div>
+                <h3>Social Media Design</h3>
+                <p>Creating scroll-stopping social media visuals that boost engagement and brand visibility.</p>
+                <div class="skill-bar"><div class="skill-progress" data-width="89"></div></div>
+                <span class="skill-percent">89%</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="section-header fade-in">
+            <div class="section-subtitle">What I Offer</div>
+            <h2 class="section-title">My Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg>
+                </div>
+                <h3>Website UI Design</h3>
+                <p>Creating stunning, user-friendly website interfaces that convert visitors into customers.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+                </div>
+                <h3>Mobile App UI Design</h3>
+                <p>Designing intuitive mobile experiences for iOS and Android applications.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 8h18v2H3v-2zm0 8h18v2H3v-2z"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="15" r="2"/></svg>
+                </div>
+                <h3>Flowchart Design</h3>
+                <p>Creating clear, professional flowcharts that visualize processes and user journeys.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+                </div>
+                <h3>Poster Design</h3>
+                <p>Eye-catching poster designs that capture attention and communicate your message.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM5 15h14v3H5z"/></svg>
+                </div>
+                <h3>Banner Design</h3>
+                <p>Professional banner designs for web, print, and advertising campaigns.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Logo Design</h3>
+                <p>Memorable logo designs that establish strong brand identity and recognition.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                </div>
+                <h3>Image Editing</h3>
+                <p>Professional photo editing, retouching, and manipulation services.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM10 9h8v2h-8V9zm0 3h4v2h-4v-2zm0-6h8v2h-8V6z"/></svg>
+                </div>
+                <h3>Social Media Thumbnails</h3>
+                <p>Click-worthy thumbnails that increase video views and social engagement.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+                </div>
+                <h3>Social Media Ads Design</h3>
+                <p>High-converting ad creatives optimized for Facebook, Instagram, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-header fade-in">
+            <div class="section-subtitle">My Work</div>
+            <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <rect x="20" y="20" width="360" height="200" rx="12" fill="url(#proj1)" opacity="0.1"/>
+                        <rect x="40" y="40" width="180" height="25" rx="4" fill="#1a1a2e"/>
+                        <rect x="40" y="75" width="120" height="12" rx="3" fill="#1a1a2e" opacity="0.3"/>
+                        <rect x="40" y="95" width="90" height="8" rx="2" fill="#1a1a2e" opacity="0.2"/>
+                        <rect x="40" y="115" width="320" height="90" rx="8" fill="url(#proj1)" opacity="0.3"/>
+                        <rect x="260" y="40" width="100" height="100" rx="8" fill="white" opacity="0.5"/>
+                        <rect x="270" y="50" width="80" height="60" rx="4" fill="url(#proj1)" opacity="0.4"/>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">UI Design</span>
+                    <h3>E-Commerce Website UI</h3>
+                    <p>A modern e-commerce platform design featuring seamless checkout flow, product showcases, and intuitive navigation for enhanced user experience.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f093fb"/>
+                                <stop offset="100%" style="stop-color:#f5576c"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <rect x="140" y="20" width="120" height="200" rx="16" fill="url(#proj2)" opacity="0.1"/>
+                        <rect x="150" y="30" width="100" height="180" rx="12" fill="#1a1a2e"/>
+                        <rect x="158" y="45" width="84" height="140" rx="6" fill="white"/>
+                        <circle cx="200" cy="200" r="12" fill="#1a1a2e" opacity="0.3"/>
+                        <rect x="170" y="55" width="60" height="8" rx="4" fill="url(#proj2)" opacity="0.5"/>
+                        <rect x="170" y="70" width="60" height="40" rx="4" fill="url(#proj2)" opacity="0.3"/>
+                        <rect x="170" y="120" width="60" height="6" rx="2" fill="#1a1a2e" opacity="0.2"/>
+                        <rect x="170" y="132" width="40" height="6" rx="2" fill="#1a1a2e" opacity="0.15"/>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Mobile App</span>
+                    <h3>Mobile Banking App UI</h3>
+                    <p>Secure and user-friendly mobile banking application with intuitive transaction flows, account management, and financial insights dashboard.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#22c55e"/>
+                                <stop offset="100%" style="stop-color:#16a34a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <circle cx="80" cy="120" r="50" fill="url(#proj3)" opacity="0.3"/>
+                        <rect x="150" y="40" width="220" height="50" rx="8" fill="url(#proj3)" opacity="0.2"/>
+                        <rect x="160" y="50" width="100" height="12" rx="4" fill="#1a1a2e" opacity="0.3"/>
+                        <rect x="160" y="70" width="60" height="8" rx="3" fill="#1a1a2e" opacity="0.2"/>
+                        <rect x="150" y="110" width="220" height="80" rx="8" fill="url(#proj3)" opacity="0.15"/>
+                        <rect x="160" y="125" width="80" height="50" rx="4" fill="url(#proj3)" opacity="0.4"/>
+                        <rect x="250" y="125" width="60" height="50" rx="4" fill="url(#proj3)" opacity="0.3"/>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Branding</span>
+                    <h3>Restaurant Branding Design</h3>
+                    <p>Complete brand identity for a premium restaurant including logo, menu design, packaging, and marketing collateral.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f59e0b"/>
+                                <stop offset="100%" style="stop-color:#d97706"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <rect x="30" y="30" width="100" height="100" rx="12" fill="url(#proj4)" opacity="0.3"/>
+                        <rect x="30" y="140" width="100" height="70" rx="12" fill="url(#proj4)" opacity="0.2"/>
+                        <rect x="150" y="30" width="100" height="180" rx="12" fill="url(#proj4)" opacity="0.25"/>
+                        <rect x="270" y="30" width="100" height="140" rx="12" fill="url(#proj4)" opacity="0.35"/>
+                        <rect x="270" y="180" width="100" height="30" rx="8" fill="url(#proj4)" opacity="0.2"/>
+                        <text x="80" y="85" font-size="24" fill="white" text-anchor="middle" font-weight="bold">IG</text>
+                        <text x="200" y="125" font-size="20" fill="white" text-anchor="middle" font-weight="bold">FB</text>
+                        <text x="320" y="105" font-size="18" fill="white" text-anchor="middle" font-weight="bold">TW</text>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Social Media</span>
+                    <h3>Social Media Campaign Design</h3>
+                    <p>Comprehensive social media campaign with cohesive visual identity across Instagram, Facebook, and Twitter platforms.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6"/>
+                                <stop offset="100%" style="stop-color:#1d4ed8"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <rect x="20" y="20" width="360" height="200" rx="12" fill="url(#proj5)" opacity="0.1"/>
+                        <rect x="40" y="30" width="120" height="40" rx="20" fill="url(#proj5)" opacity="0.4"/>
+                        <rect x="280" y="35" width="80" height="30" rx="6" fill="url(#proj5)"/>
+                        <rect x="40" y="90" width="320" height="80" rx="8" fill="url(#proj5)" opacity="0.2"/>
+                        <rect x="60" y="105" width="100" height="50" rx="6" fill="white" opacity="0.6"/>
+                        <rect x="180" y="105" width="100" height="50" rx="6" fill="white" opacity="0.4"/>
+                        <rect x="60" y="190" width="80" height="15" rx="4" fill="#1a1a2e" opacity="0.2"/>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Web Design</span>
+                    <h3>Startup Landing Page UI</h3>
+                    <p>High-converting landing page design for a tech startup with modern aesthetics, clear CTAs, and optimized user flow.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                            <linearGradient id="proj6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ec4899"/>
+                                <stop offset="100%" style="stop-color:#be185d"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="240" fill="#f6f5f2"/>
+                        <rect x="140" y="20" width="120" height="200" rx="16" fill="url(#proj6)" opacity="0.1"/>
+                        <rect x="150" y="30" width="100" height="180" rx="12" fill="#1a1a2e"/>
+                        <rect x="158" y="45" width="84" height="140" rx="6" fill="white"/>
+                        <circle cx="200" cy="65" r="20" fill="url(#proj6)" opacity="0.4"/>
+                        <rect x="170" y="95" width="60" height="8" rx="4" fill="#1a1a2e" opacity="0.2"/>
+                        <rect x="170" y="110" width="40" height="6" rx="3" fill="#1a1a2e" opacity="0.15"/>
+                        <rect x="170" y="130" width="60" height="40" rx="8" fill="url(#proj6)" opacity="0.3"/>
+                        <circle cx="200" cy="195" r="8" fill="url(#proj6)" opacity="0.5"/>
+                    </svg>
+                    <div class="project-overlay">
+                        <a href="#" class="btn btn-primary">View Case Study</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-tag">Mobile App</span>
+                    <h3>Mobile Fitness App UI</h3>
+                    <p>Engaging fitness tracking app with workout plans, progress visualization, and social features for health-conscious users.</p>
+                    <a href="#" class="project-link">
+                        View Project
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="section-header fade-in">
+            <div class="section-subtitle">Client Feedback</div>
+            <h2 class="section-title">What Clients Say</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <div class="quote-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                </div>
+                <p class="testimonial-text">"Obedullah delivered exceptional UI designs for our mobile app. His attention to detail and understanding of user experience principles resulted in an interface our users love. Highly recommended!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SM</div>
+                    <div class="author-info">
+                        <h4>Sarah Mitchell</h4>
+                        <span>Product Manager, TechStart</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="quote-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                </div>
+                <p class="testimonial-text">"Working with Obedullah was a pleasure. He transformed our brand identity completely, creating a modern look that perfectly captures our company's vision. The results exceeded our expectations."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JC</div>
+                    <div class="author-info">
+                        <h4>James Chen</h4>
+                        <span>CEO, Innovate Labs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="quote-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+                </div>
+                <p class="testimonial-text">"Outstanding social media designs that significantly improved our engagement rates. Obedullah understands digital marketing and creates visuals that truly connect with audiences."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">EP</div>
+                    <div class="author-info">
+                        <h4>Emily Parker</h4>
+                        <span>Marketing Director, GrowthCo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="contact-wrapper fade-in">
+            <div class="contact-content">
+                <div class="section-subtitle">Get In Touch</div>
+                <h2>Let's Work Together</h2>
+                <p>Have a project in mind? I'd love to hear about it. Let's discuss how we can bring your ideas to life through thoughtful design.</p>
+                <div class="availability">
+                    <span>Available for Freelance Projects</span>
+                </div>
+                <div class="contact-email">
+                    Email: <a href="mailto:obedullah.design@email.com">obedullah.design@email.com</a>
+                </div>
+                <a href="mailto:obedullah.design@email.com" class="btn btn-primary">
+                    Start a Conversation
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="Dribbble">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.51 0 10-4.48 10-10S17.51 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.25.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Behance">
+                    <svg viewBox="0 0 24 24"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 2.211 1.72 2.903 3.353 2.903 1.239 0 2.049-.541 2.403-1.274zm-7.734-4.426h5.618c-.055-1.338-.952-2.25-2.702-2.25-1.672 0-2.66.83-2.916 2.25zM7.5 15.5H3V8.5h4.5c1.48 0 2.5 1.012 2.5 2.5 0 1.387-1.02 2.5-2.5 2.5zm0-4.5H5v3h2.5c.82 0 1.5-.68 1.5-1.5S8.32 11 7.5 11zm.5 8H3v-3h5.5c.82 0 1.5.68 1.5 1.5S8.82 19 8 19z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+            <p>&copy; 2024 Obedullah. All rights reserved. Crafted with passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const html = document.documentElement;
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcons(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        function updateThemeIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate skill bars
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar Background on Scroll
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'var(--bg-secondary)';
+                nav.style.boxShadow = '0 4px 20px var(--shadow)';
+            } else {
+                nav.style.background = 'var(--bg-secondary)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active Navigation Link Highlighting
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
